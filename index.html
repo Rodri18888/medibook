@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MediBook – Login</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">MediBook</h2>
+
+    <div class="card p-4 mx-auto" style="max-width: 400px;">
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <button class="nav-link active" id="tabLogin">Iniciar Sesión</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="tabRegister">Registrarse</button>
+            </li>
+        </ul>
+
+        <!-- LOGIN -->
+        <div id="loginForm">
+            <input id="loginEmail" class="form-control mb-2" placeholder="Correo">
+            <input id="loginPass" type="password" class="form-control mb-2" placeholder="Contraseña">
+            <button class="btn btn-primary w-100" onclick="login()">Entrar</button>
+        </div>
+
+        <!-- REGISTRO -->
+        <div id="registerForm" style="display:none;">
+            <input id="regName" class="form-control mb-2" placeholder="Nombre completo">
+            <input id="regEmail" class="form-control mb-2" placeholder="Correo">
+            <input id="regPass" type="password" class="form-control mb-2" placeholder="Contraseña">
+            <button class="btn btn-success w-100" onclick="registerUser()">Registrarse</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
