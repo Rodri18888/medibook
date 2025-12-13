@@ -3,9 +3,18 @@ function registerUser() {
     const email = regEmail.value;
     const pass = regPass.value;
 
-    usuarios.push({ name, email, pass, rol: "paciente" });
+    usuarios.push({
+        name,
+        email,
+        pass,
+        rol: "paciente"
+    });
+
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
     alert("Registro exitoso!");
 }
+
 
 
 function login() {

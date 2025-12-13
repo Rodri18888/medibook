@@ -16,8 +16,14 @@ function reservar() {
     const consultorio = consSelect.value;
     const fecha = fechaReserva.value;
 
-    const ocupado = reservas.some(r => r.consultorio === consultorio && r.hora === fecha);
-    if (ocupado) return alert("Ese horario ya está reservado.");
+    const ocupado = reservas.some(r =>
+        r.consultorio === consultorio && r.hora === fecha
+    );
+
+    if (ocupado) {
+        alert("Ese horario ya está reservado.");
+        return;
+    }
 
     reservas.push({
         paciente: usuarioActivo.email,
@@ -26,10 +32,13 @@ function reservar() {
         hora: fecha
     });
 
+    localStorage.setItem("reservas", JSON.stringify(reservas));
+
     alert("Cita reservada.");
     mostrarReservas();
     generarEstadisticas();
 }
+
 
 function mostrarReservas() {
     const mis = reservas.filter(r => r.paciente === usuarioActivo.email);

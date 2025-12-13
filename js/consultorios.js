@@ -4,11 +4,14 @@ function addConsultorio() {
         especialidad: newConsEsp.value
     });
 
+    localStorage.setItem("consultorios", JSON.stringify(consultorios));
+
     newConsName.value = "";
     newConsEsp.value = "";
 
     listarConsultorios();
 }
+
 
 function listarConsultorios() {
     listaConsultorios.innerHTML = "";
